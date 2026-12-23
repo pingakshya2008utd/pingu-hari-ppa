@@ -1,0 +1,13 @@
+{
+  "name": "nvdla-hw",
+  "family": "nvdla",
+  "split": "test",
+  "url": "https://github.com/nvdla/hw",
+  "commit": "771f20cc9e69759d7277978eb41e8d47f1547374",
+  "sparse": "-",
+  "skipped": "",
+  "failed": "",
+  "sha256": "e0c9794795deb567b1c91b2fc1f148d5d894ad0ef7973bb9e932d11a3b212c4f",
+  "license": "LICENSE ",
+  "rtl": 786
+}

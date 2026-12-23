@@ -1,0 +1,13 @@
+{
+  "name": "pulp-common-cells",
+  "family": "pulp-axi",
+  "split": "train",
+  "url": "https://github.com/pulp-platform/common_cells",
+  "commit": "1adcbe9310df0486372aece00843cb9bb19e2278",
+  "sparse": "-",
+  "skipped": "",
+  "failed": "",
+  "sha256": "759c373b6a765375cfd9e6fdc767e6a806227a6cbe4807e6f9b69185907bb4fe",
+  "license": "LICENSE ",
+  "rtl": 225
+}

@@ -1,0 +1,14 @@
+# Private or local
+infra/env.sh
+infra/iam-policy.json
+PLAN.md
+*.docx
+.env
+*.pem
+.DS_Store
+# Data, kept in S3
+/raw/
+/manifests/
+/logs/
+__pycache__/
+.venv/

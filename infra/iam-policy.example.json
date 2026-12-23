@@ -1,0 +1,8 @@
+{"Version":"2012-10-17","Statement":[
+{"Effect":"Allow","Action":"s3:ListBucket","Resource":"arn:aws:s3:::YOUR_BUCKET"},
+{"Effect":"Allow","Action":["s3:GetObject","s3:PutObject","s3:DeleteObject","s3:AbortMultipartUpload"],"Resource":"arn:aws:s3:::YOUR_BUCKET/*"},
+{"Effect":"Allow","Action":["ec2:StopInstances","ec2:CreateImage"],"Resource":"arn:aws:ec2:us-east-1:ACCOUNT_ID:instance/*","Condition":{"StringEquals":{"aws:ResourceTag/Project":"ppa-predictor"}}},
+{"Effect":"Allow","Action":"ec2:CreateImage","Resource":["arn:aws:ec2:us-east-1::image/*","arn:aws:ec2:us-east-1::snapshot/*"]},
+{"Effect":"Allow","Action":"ec2:CreateTags","Resource":["arn:aws:ec2:us-east-1::image/*","arn:aws:ec2:us-east-1::snapshot/*"],"Condition":{"StringEquals":{"ec2:CreateAction":"CreateImage"}}},
+{"Effect":"Allow","Action":"ec2:DescribeImages","Resource":"*"},
+{"Effect":"Allow","Action":["ssm:GetParametersByPath","ssm:PutParameter","ssm:DeleteParameter"],"Resource":["arn:aws:ssm:us-east-1:ACCOUNT_ID:parameter/ppa/env","arn:aws:ssm:us-east-1:ACCOUNT_ID:parameter/ppa/env/*"]}]}

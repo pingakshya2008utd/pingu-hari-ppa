@@ -1,0 +1,13 @@
+{
+  "name": "vexriscv",
+  "family": "vexriscv",
+  "split": "train",
+  "url": "https://github.com/SpinalHDL/VexRiscv",
+  "commit": "baf7dc82f855eddaf5b0a20a6802c526f127e38a",
+  "sparse": "-",
+  "skipped": "",
+  "failed": "",
+  "sha256": "25394a85c9c9a685ac020fb90ec63d2bd884ff1d8ef3fe98a307aca1b901e549",
+  "license": "LICENSE ",
+  "rtl": 122
+}

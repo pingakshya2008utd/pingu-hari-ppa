@@ -1,0 +1,13 @@
+{
+  "name": "opentitan",
+  "family": "opentitan",
+  "split": "test",
+  "url": "https://github.com/lowRISC/opentitan",
+  "commit": "925abf23c76490534eaa6f17c75d627d366e6e86",
+  "sparse": "-",
+  "skipped": "",
+  "failed": "",
+  "sha256": "9a24e613302ae287b3f39db59e6668532ae42ec3faf88c75a4233abf24b16664",
+  "license": "LICENSE ",
+  "rtl": 4110
+}

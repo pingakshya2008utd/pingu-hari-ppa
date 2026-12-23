@@ -1,0 +1,13 @@
+{
+  "name": "cva6",
+  "family": "cva6",
+  "split": "train",
+  "url": "https://github.com/openhwgroup/cva6",
+  "commit": "bc70d82da186048a64b95060fb22f388895a2909",
+  "sparse": "-",
+  "skipped": "corev_apu/tb/common_verification verif/core-v-verif verif/sim/dv docs/riscv-isa/riscv-isa-manual verif/formal-model/sail-riscv ",
+  "failed": "",
+  "sha256": "bc38dbc400364213ad5259228d281307ea56400de15997dacb315709e7b42741",
+  "license": "LICENSE LICENSE.Berkeley LICENSE.SiFive ",
+  "rtl": 860
+}

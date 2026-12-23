@@ -1,0 +1,13 @@
+{
+  "name": "gemmini",
+  "family": "gemmini",
+  "split": "train",
+  "url": "https://github.com/ucb-bar/gemmini",
+  "commit": "27e74cd9b676e24a904fd876fd841a81a9c9f429",
+  "sparse": "-",
+  "skipped": "software/onnxruntime-riscv software/libgemmini software/gemmini-rocc-tests ",
+  "failed": "",
+  "sha256": "6cae7144b15cb468baa9e07a4ac8e0e72a4708c07d1de892ce11a2b4f22a47ec",
+  "license": "LICENSE ",
+  "rtl": 282
+}

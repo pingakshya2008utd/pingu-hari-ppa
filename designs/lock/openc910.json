@@ -1,0 +1,13 @@
+{
+  "name": "openc910",
+  "family": "openc910",
+  "split": "test",
+  "url": "https://github.com/T-head-Semi/openc910",
+  "commit": "b91c90914c19f114d35c8f6b73408eb241ed847c",
+  "sparse": "-",
+  "skipped": "",
+  "failed": "",
+  "sha256": "4874a7266f7754e6e4f880e89490f9d8cc00e514db071a5e3837e04d12d8d704",
+  "license": "LICENSE ",
+  "rtl": 544
+}

@@ -1,0 +1,13 @@
+{
+  "name": "tilos-nvdla",
+  "family": "nvdla",
+  "split": "test",
+  "url": "https://github.com/TILOS-AI-Institute/MacroPlacement",
+  "commit": "20eddb6b35232e86e6008b9deec8da77633a2f07",
+  "sparse": "Testcases/nvdla",
+  "skipped": "",
+  "failed": "",
+  "sha256": "45e56723e866edd0dee8b186f750eeaa3ca80768ca70378086c45f1b88928a5d",
+  "license": "",
+  "rtl": 633
+}

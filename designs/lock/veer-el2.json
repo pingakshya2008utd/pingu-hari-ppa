@@ -1,0 +1,13 @@
+{
+  "name": "veer-el2",
+  "family": "veer",
+  "split": "train",
+  "url": "https://github.com/chipsalliance/Cores-VeeR-EL2",
+  "commit": "967275339c09862c60b54edca04188b6b013054d",
+  "sparse": "-",
+  "skipped": "third_party/picolibc third_party/riscv-dv ",
+  "failed": "",
+  "sha256": "4700d4f96feaaf861ad04e92b7c1b1e23eebf916de659a9f26810ff31d565307",
+  "license": "LICENSE ",
+  "rtl": 172
+}

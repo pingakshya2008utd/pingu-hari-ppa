@@ -1,0 +1,13 @@
+{
+  "name": "corundum",
+  "family": "corundum",
+  "split": "train",
+  "url": "https://github.com/corundum/corundum",
+  "commit": "1ca0151b97af85aa5dd306d74b6bcec65904d2ce",
+  "sparse": "-",
+  "skipped": "",
+  "failed": "",
+  "sha256": "3b32a695168da5307a565d33e61588d25f1dd9a2983695dfff0c32df936c564a",
+  "license": "LICENSE ",
+  "rtl": 1023
+}

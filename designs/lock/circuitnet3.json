@@ -1,0 +1,10 @@
+{
+  "name": "circuitnet3",
+  "family": "circuitnet",
+  "split": "train",
+  "url": "https://huggingface.co/datasets/SKLP-EDA-LAB/CircuitNet3.0",
+  "commit": "5683d95097bb27bb380f135101d7da6991025557",
+  "sha256": "feb9a5f6badb8d9d1f17583582bdb2afa407e2641c0500844e8d3e0747f80872",
+  "license": "Apache-2.0",
+  "use": "RTL only; never use its labels"
+}

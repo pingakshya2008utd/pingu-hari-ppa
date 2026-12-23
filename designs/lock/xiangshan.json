@@ -1,0 +1,13 @@
+{
+  "name": "xiangshan",
+  "family": "xiangshan",
+  "split": "validation",
+  "url": "https://github.com/OpenXiangShan/XiangShan",
+  "commit": "d42c05513be1dc1dee9e1541bbcc8bbf85ed3dc2",
+  "sparse": "-",
+  "skipped": "",
+  "failed": "",
+  "sha256": "493af2263b3e62074c0e76b70c231de84fbd3bb4e82bd91d9b96bdda4c385ce7",
+  "license": "LICENSE ",
+  "rtl": 5778
+}

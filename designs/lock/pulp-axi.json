@@ -1,0 +1,13 @@
+{
+  "name": "pulp-axi",
+  "family": "pulp-axi",
+  "split": "train",
+  "url": "https://github.com/pulp-platform/axi",
+  "commit": "5210dd43453c63c596d5bad32c4e751dec1396e3",
+  "sparse": "-",
+  "skipped": "",
+  "failed": "",
+  "sha256": "3a251e73a6192c9d68a5f728b5e7e18afca7a5df189dabbd9b4636a25d7327c2",
+  "license": "LICENSE ",
+  "rtl": 95
+}

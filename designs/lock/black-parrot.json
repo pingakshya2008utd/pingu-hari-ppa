@@ -1,0 +1,13 @@
+{
+  "name": "black-parrot",
+  "family": "blackparrot",
+  "split": "train",
+  "url": "https://github.com/black-parrot/black-parrot",
+  "commit": "7e1de8139a0d8b954a8b904e4427f1819883f7d7",
+  "sparse": "-",
+  "skipped": "",
+  "failed": "",
+  "sha256": "c55cb7e4380251b7bb12d4f0da4d7c09e8f37bd4f47be01a67844234b129eebb",
+  "license": "LICENSE ",
+  "rtl": 1065
+}

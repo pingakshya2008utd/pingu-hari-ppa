@@ -1,0 +1,26 @@
+ 1b355fba8955bd61005f5ec9f428b8b702a4ff83 config/ssot/riscv-unified-db (1b355fb)
+ 6086e0a4254d7624726f9c16a39889cee14a8dfe config/ssot/riscv-unified-db/ext/llvm-project (6086e0a425)
+ ec8e5a29845b97b515299b89c523831b41367cda config/ssot/riscv-unified-db/ext/riscv-tests (ec8e5a2)
+ 6de71edb142be36319e380ce782c3d1830c65d68 config/ssot/riscv-unified-db/ext/riscv-tests/env (6de71ed)
+ 84793b6b6729e889f042b9f96d8a3df907843029 core/cache_subsystem/hpdcache (84793b6)
+ 355c388ed0899643d41194aed22d3bd2c09e84b3 core/cvfpu (355c388)
+ 6aeee85d0a34fedc06c14f04fd6363c9f7b4eeea core/cvfpu/src/common_cells (6aeee85)
+ 86e1f558b3c95e91577c41b2fc452c86b04e85ac core/cvfpu/src/fpu_div_sqrt_mvp (86e1f55)
+ 28be2d4fbf41b38fc37763bb6e90a1c88f6aaa61 core/cvfpu/tb/flexfloat (28be2d4)
+ b494701501886ad71ba0c128560cc371610bcf1a corev_apu/axi_mem_if (heads/master)
+ 77ddf073f194d44b9119949d2421be59789e69ae corev_apu/fpga/src/apb (77ddf07)
+ 157e5f00a37440d53f2e5b3aabfc9d454530e688 corev_apu/fpga/src/apb_node (157e5f0)
+ 6c84f69d2e92bd766f609b5dd47ece723359bd24 corev_apu/fpga/src/apb_timer (6c84f69)
+ 6c7dde3d749ac8274377745c105da8c8b8cd27c6 corev_apu/fpga/src/apb_uart (6c7dde3)
+ 6a5436bf110f83ebb13119dbd82650ccd8f947c9 corev_apu/fpga/src/ariane-ethernet (6a5436b)
+ 53e7b9f1b16e3f4d4aadc8fbf880d05879f54fe8 corev_apu/fpga/src/axi2apb (53e7b9f)
+ aae8ca49dcfbfa8e44e1938a2e4a768db83006cb corev_apu/fpga/src/axi_slice (aae8ca4)
+ 7f5e7b50a3d275fcbdae156ed14b7236ad5d7c0b corev_apu/fpga/src/gpio (7f5e7b5)
+ 73de8e51b79f416350229b1d2420b2c527e002b8 corev_apu/register_interface (73de8e5)
+ 643607e19df3435cfd77cc56143e2637f5900a6e corev_apu/riscv-dbg (643607e)
+ 5b5c5a4c1c15c3d7bb833071d344b2c2bc5f599d corev_apu/rv_plic (heads/master)
+-a1e569119cdf2d25cecceee4016acd98030f6886 corev_apu/tb/common_verification
+-4f277ff8ea8c0fc9394dfccd1da0ace34b1aef68 docs/riscv-isa/riscv-isa-manual
+-b137fd2518df92b5101c9229a59aee9d7bdf1e92 verif/core-v-verif
+-f352d8b70e2ad3d0796c3771c57a42f60138057a verif/formal-model/sail-riscv
+-7e54b678ab7499040336255550cdbd99ae887431 verif/sim/dv

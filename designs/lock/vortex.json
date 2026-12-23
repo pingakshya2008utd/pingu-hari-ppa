@@ -1,0 +1,13 @@
+{
+  "name": "vortex",
+  "family": "vortex",
+  "split": "validation",
+  "url": "https://github.com/vortexgpgpu/vortex",
+  "commit": "1fd5ee1b7a7f9a296e5127c927d9d16b0e20b5b8",
+  "sparse": "-",
+  "skipped": "third_party/ramulator ",
+  "failed": "",
+  "sha256": "7c611532620359876f2638aecff26f67bb58f660db9ee8e77e84e1ac1d86d104",
+  "license": "LICENSE ",
+  "rtl": 778
+}

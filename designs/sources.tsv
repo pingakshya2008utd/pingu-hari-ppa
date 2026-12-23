@@ -1,0 +1,19 @@
+#name	family	split	url	branch	sparse_paths
+veer-el2	veer	train	https://github.com/chipsalliance/Cores-VeeR-EL2	-	-
+orfs	orfs-swerv-jpeg	mixed	https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts	-	flow/designs flow/platforms/nangate45 flow/platforms/asap7 flow/scripts
+cva6	cva6	train	https://github.com/openhwgroup/cva6	-	-
+black-parrot	blackparrot	train	https://github.com/black-parrot/black-parrot	-	-
+mempool	mempool	train	https://github.com/pulp-platform/mempool	-	-
+rocket-chip	rocket-boom	train	https://github.com/chipsalliance/rocket-chip	-	-
+riscv-boom	rocket-boom	train	https://github.com/riscv-boom/riscv-boom	-	-
+gemmini	gemmini	train	https://github.com/ucb-bar/gemmini	-	-
+vexriscv	vexriscv	train	https://github.com/SpinalHDL/VexRiscv	-	-
+corundum	corundum	train	https://github.com/corundum/corundum	-	-
+pulp-axi	pulp-axi	train	https://github.com/pulp-platform/axi	-	-
+pulp-common-cells	pulp-axi	train	https://github.com/pulp-platform/common_cells	-	-
+xiangshan	xiangshan	validation	https://github.com/OpenXiangShan/XiangShan	-	-
+vortex	vortex	validation	https://github.com/vortexgpgpu/vortex	-	-
+opentitan	opentitan	test	https://github.com/lowRISC/opentitan	-	-
+nvdla-hw	nvdla	test	https://github.com/nvdla/hw	nv_small	-
+tilos-nvdla	nvdla	test	https://github.com/TILOS-AI-Institute/MacroPlacement	-	Testcases/nvdla
+openc910	openc910	test	https://github.com/T-head-Semi/openc910	-	-

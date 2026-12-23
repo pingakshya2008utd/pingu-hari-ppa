@@ -1,0 +1,13 @@
+{
+  "name": "orfs",
+  "family": "orfs-swerv-jpeg",
+  "split": "mixed",
+  "url": "https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts",
+  "commit": "7c931f87e6721e37d180ea049f6812710115e21e",
+  "sparse": "flow/designs flow/platforms/nangate45 flow/platforms/asap7 flow/scripts",
+  "skipped": "",
+  "failed": "",
+  "sha256": "c91405e45216edaf4b0e0541e15d41e1b112168476ab3741dcf1b87f74f2478d",
+  "license": "",
+  "rtl": 585
+}

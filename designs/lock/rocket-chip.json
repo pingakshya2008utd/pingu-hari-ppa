@@ -1,0 +1,13 @@
+{
+  "name": "rocket-chip",
+  "family": "rocket-boom",
+  "split": "train",
+  "url": "https://github.com/chipsalliance/rocket-chip",
+  "commit": "052ab7b5bfc43d21022399bdb3561874286a3eaa",
+  "sparse": "-",
+  "skipped": "",
+  "failed": "",
+  "sha256": "ae2a4e2f81db0664da9dc027a3347409e57b18da3f1ef73d7eaf1e87b89f59cc",
+  "license": "LICENSE.Berkeley LICENSE.SiFive LICENSE.jtag ",
+  "rtl": 912
+}

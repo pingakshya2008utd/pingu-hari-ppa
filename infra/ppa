@@ -1,0 +1,215 @@
+#!/usr/bin/env bash
+# Installed on each instance as /usr/local/bin/ppa.
+#   ppa run HOURS COMMAND   run a job in the background, then save and terminate
+#   ppa save                copy /data to S3 and verify the copy
+#   ppa finish              save /data and the machine image, then terminate (stays running if that fails)
+#   ppa image               save the machine image now and keep running
+#   ppa secret NAME         store an API key or other secret; it is loaded as $NAME on every machine
+#   ppa secret -d NAME      delete it
+#   ppa stop                stop this machine, keeping its disk
+#   ppa deadline HOURS      stop this machine after HOURS, replacing any earlier deadline
+#   ppa idle                show how long this machine has been idle
+# After IDLE_HOURS (default 2) without activity, the machine does what "ppa finish" does.
+# Activity: a "ppa run" job, CPU, GPU or network use, typing in a terminal, or files changing in /data.
+# An open but unused SSH or VS Code connection does not count.
+# "shutdown" TERMINATES these machines and deletes the disk. "ppa stop" does not.
+set -uo pipefail
+export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/snap/bin HOME=/root
+[ "$(id -u)" = 0 ] || exec sudo /usr/local/bin/ppa "$@"
+set -a; . /etc/ppa.env; set +a
+DEST="s3://$BUCKET/$PREFIX/"
+TICK=${IDLE_TICK:-60}
+
+save() {
+  mkdir -p /data/manifests
+  (cd /data && find . -type f ! -path './manifests/*' -print0 | sort -z | xargs -0 -r sha256sum) > "/data/manifests/${1:-manual}.sha256" || return 1
+  timeout 2h aws s3 sync /data/ "$DEST" --no-progress --only-show-errors || return 1
+  local left
+  left=$(timeout 20m aws s3 sync /data/ "$DEST" --dryrun) || return 1
+  [ -z "$left" ] || { echo "Not saved: $left"; return 1; }
+  echo "Saved and verified: $DEST"
+}
+
+instance_id() {
+  local token
+  token=$(curl -sf -m 5 -X PUT http://169.254.169.254/latest/api/token -H 'X-aws-ec2-metadata-token-ttl-seconds: 300') &&
+    curl -sf -m 5 -H "X-aws-ec2-metadata-token: $token" http://169.254.169.254/latest/meta-data/instance-id
+}
+
+# Image the system disk (software, home folder, settings). /data and /scratch are on another disk and left out.
+image() {
+  [ "${SAVE_IMAGE:-1}" = 1 ] || return 0
+  local ami state tags="[{Key=Project,Value=ppa-predictor},{Key=Role,Value=${IMAGE_ROLE:-workspace}}]"
+  sync
+  ami=$(aws ec2 create-image --instance-id "$(instance_id)" --no-reboot --name "ppa-${IMAGE_ROLE:-workspace}-$(date -u +%Y%m%dT%H%M%SZ)" \
+    --block-device-mappings 'DeviceName=/dev/sdf,NoDevice=""' \
+    --tag-specifications "ResourceType=image,Tags=$tags" "ResourceType=snapshot,Tags=$tags" --query ImageId --output text) || return 1
+  echo "Saving machine image $ami; this can take several minutes"
+  for _ in $(seq 1 720); do  # up to 3 hours; a first image is slow, later ones only copy changes
+    state=$(aws ec2 describe-images --image-ids "$ami" --query 'Images[0].State' --output text 2>/dev/null)
+    case $state in available) echo "Image saved: $ami"; return 0 ;; failed|error|invalid) break ;; esac
+    sleep 15
+  done
+  echo "Image $ami was not saved (state: $state)"; return 1
+}
+
+# /data and /scratch live on the second EBS disk, so they stay out of the image.
+mount_data() {
+  exec 9>/run/ppa-mount.lock; flock 9
+  mountpoint -q /data && return 0
+  local root d dev=
+  root=$(lsblk -no PKNAME "$(findmnt -no SOURCE /)" | head -1)
+  for d in $(lsblk -dn -o NAME,TYPE | awk '$2=="disk"{print $1}'); do
+    [ "$d" != "$root" ] && grep -q 'Elastic Block Store' "/sys/block/$d/device/model" 2>/dev/null && { dev=/dev/$d; break; }
+  done
+  [ -n "$dev" ] || { echo "No data disk"; return 1; }
+  blkid "$dev" >/dev/null || mkfs.ext4 -q -L ppa-data "$dev" || return 1
+  mkdir -p /vol /data /scratch; mount "$dev" /vol || return 1
+  mkdir -p /vol/data /vol/scratch; chown ubuntu:ubuntu /vol/data /vol/scratch
+  mount --bind /vol/data /data && mount --bind /vol/scratch /scratch
+}
+
+# Secrets are kept encrypted in AWS Parameter Store and only ever written to memory (/run) here.
+load_secrets() {
+  local json
+  json=$(aws ssm get-parameters-by-path --path /ppa/env --with-decryption --output json) || return 1
+  install -d -m 755 /run/ppa; (umask 077; jq -r '.Parameters[] | "export \(.Name|sub("^/ppa/env/";""))=\(.Value|@sh)"' <<<"$json" > /run/ppa/env.new)
+  chown ubuntu:ubuntu /run/ppa/env.new; mv /run/ppa/env.new /run/ppa/env.sh
+}
+
+secret() {
+  local del= v f
+  [ "${1:-}" = -d ] && { del=1; shift; }
+  [[ ${1:-} =~ ^[A-Za-z_][A-Za-z0-9_]*$ ]] || { echo "usage: ppa secret [-d] NAME"; return 2; }
+  if [ -n "$del" ]; then aws ssm delete-parameter --name "/ppa/env/$1" || return 1
+  else
+    read -rsp "Value for $1 (hidden): " v; echo; [ -n "$v" ] || { echo "Nothing entered"; return 1; }
+    f=$(umask 077; mktemp -p /run); jq -n --arg n "/ppa/env/$1" --rawfile v <(printf %s "$v") '{Name:$n,Value:$v,Type:"SecureString",Overwrite:true}' > "$f"
+    aws ssm put-parameter --cli-input-json "file://$f" >/dev/null; local rc=$?; rm -f "$f"; [ $rc = 0 ] || return 1
+  fi
+  load_secrets && echo "Done. Open a new terminal to use it."
+}
+
+stop_self() {
+  local id
+  while true; do
+    id=$(instance_id)
+    aws ec2 stop-instances --instance-ids "$id" && return 0
+    sleep 30
+  done
+}
+
+deadline() {
+  local s; s=$(awk -v h="$1" 'BEGIN{printf "%d", h*3600}')
+  [ "$s" -gt 0 ] || { echo "HOURS must be a positive number"; return 1; }
+  systemctl stop ppa-deadline.timer 2>/dev/null
+  systemd-run --quiet --collect --unit=ppa-deadline --on-active="${s}s" --timer-property=AccuracySec=1s /usr/local/bin/ppa stop
+}
+
+job() {
+  local hours=$1 cmd=$2 id rc syncer
+  id=$(date -u +%Y%m%dT%H%M%SZ)
+  mkdir -p /data/logs; chown ubuntu:ubuntu /data/logs
+  # Safety net if this script itself dies: 3 hours covers the final save.
+  deadline "$(awk -v h="$hours" 'BEGIN{print h+3}')"
+  (while sleep 900; do timeout 2h aws s3 sync /data/ "$DEST" --no-progress --only-show-errors; done) & syncer=$!
+  timeout --kill-after=60 "${hours}h" runuser -u ubuntu -- env HOME=/home/ubuntu bash -lc "cd /data && $cmd" > "/data/logs/$id.log" 2>&1
+  rc=$?
+  pkill -P "$syncer"; kill "$syncer" 2>/dev/null; wait "$syncer" 2>/dev/null
+  echo "exit=$rc command=$cmd" > "/data/logs/$id.status"
+  if ! save "$id"; then echo "Save failed; stopping, disk kept"; stop_self
+  elif ! image; then echo "Image failed; stopping, disk kept"; stop_self
+  elif [ "$rc" = 124 ] || [ "$rc" = 137 ]; then echo "Time limit hit; stopping, disk kept"; stop_self
+  else shutdown -h now; fi
+}
+
+# Print why the machine counts as active since the last call, or nothing if it is idle.
+CPU0= NET0= T0=
+activity() {
+  local cpu net t dt gpu why="" win=$((2 * TICK))
+  cpu=$(awk '/^cpu /{print $2+$3+$4+$7+$8}' /proc/stat)
+  net=$(awk -F'[: ]+' 'NR>2 && $2!="lo"{n+=$3+$11} END{printf "%.0f", n}' /proc/net/dev)
+  t=$(cut -d. -f1 /proc/uptime)
+  if [ -n "$T0" ]; then
+    dt=$((t - T0)); [ "$dt" -gt 0 ] || dt=1
+    [ $((cpu - CPU0)) -gt $((30 * dt)) ] && why+="cpu "          # over 0.3 of one core
+    [ $((net - NET0)) -gt $((1000000 * dt)) ] && why+="network "  # over 1 MB/s
+  fi
+  CPU0=$cpu NET0=$net T0=$t
+  systemctl is-active --quiet ppa-job && why+="job "
+  if command -v nvidia-smi >/dev/null; then
+    gpu=$(nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader,nounits 2>/dev/null | sort -n | tail -1)
+    [[ $gpu =~ ^[0-9]+$ ]] && [ "$gpu" -gt 5 ] && why+="gpu "
+  fi
+  [ -n "$(find /dev/pts -name '[0-9]*' -newerat "-$win seconds" 2>/dev/null)" ] && why+="terminal "
+  [ -n "$(find /data -path /data/manifests -prune -o -type f -newermt "-$win seconds" -print -quit 2>/dev/null)" ] && why+="files "
+  echo "$why" > /run/ppa-why
+}
+
+idle_watch() {
+  local limit last now why
+  limit=$(awk -v h="${IDLE_HOURS:-2}" 'BEGIN{printf "%d", h*3600}'); [ "$limit" -gt 0 ] || limit=7200
+  last=$(cut -d. -f1 /proc/uptime); activity
+  while sleep "$TICK"; do
+    activity; why=$(cat /run/ppa-why); now=$(cut -d. -f1 /proc/uptime)
+    [ -n "$why" ] && last=$now
+    echo "idle $(((now - last) / 60)) of $((limit / 60)) minutes; active now: ${why:-nothing}" > /run/ppa-idle
+    [ $((now - last)) -ge "$limit" ] || continue
+    echo "Idle limit reached; saving /data"
+    if ! save "idle-$(date -u +%Y%m%dT%H%M%SZ)"; then echo "Save failed; stopping, disk kept"; stop_self; return; fi
+    if ! image; then echo "Image failed; stopping, disk kept"; stop_self; return; fi
+    activity; sleep "$TICK"; activity   # someone may have come back during the save
+    if [ -s /run/ppa-why ] && [ -n "$(tr -d ' \n' < /run/ppa-why)" ]; then last=$(cut -d. -f1 /proc/uptime); continue; fi
+    echo "Saved; terminating"; shutdown -h now; return
+  done
+}
+
+setup() {
+  cat > /etc/systemd/system/ppa-idle.service <<'UNIT'
+[Unit]
+Description=Save and terminate this machine when idle
+After=network-online.target ppa-boot.service
+[Service]
+ExecStart=/usr/local/bin/ppa _idle_watch
+Restart=on-failure
+RestartSec=30
+[Install]
+WantedBy=multi-user.target
+UNIT
+  cat > /etc/systemd/system/ppa-boot.service <<'UNIT'
+[Unit]
+Description=Mount /data and load secrets
+Wants=network-online.target
+After=network-online.target
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/ppa _boot
+[Install]
+WantedBy=multi-user.target
+UNIT
+  # Keep this machine's SSH identity in the image, so every later machine has the same one.
+  echo 'ssh_deletekeys: false' > /etc/cloud/cloud.cfg.d/99-ppa.cfg
+  local hook='[ -r /run/ppa/env.sh ] && . /run/ppa/env.sh; [ -r /opt/ppa/env.sh ] && . /opt/ppa/env.sh'
+  echo "$hook" > /etc/profile.d/ppa.sh
+  grep -qF /run/ppa/env.sh /etc/bash.bashrc || echo "$hook" >> /etc/bash.bashrc
+  systemctl daemon-reload; systemctl enable --quiet ppa-boot ppa-idle; systemctl restart ppa-idle
+}
+
+case "${1:-}" in
+  run) [ $# -ge 3 ] || { echo "usage: ppa run HOURS COMMAND"; exit 2; }
+       h=$2; shift 2
+       awk -v h="$h" 'BEGIN{exit !(h+0>0)}' || { echo "HOURS must be a positive number"; exit 2; }
+       systemd-run --collect --unit=ppa-job /usr/local/bin/ppa _job "$h" "$*" ;;
+  _job) job "$2" "$3" ;;
+  save) save ;;
+  finish) save && image && shutdown -h now ;;
+  image) image ;;
+  secret) shift; secret "$@" ;;
+  _boot) mount_data; load_secrets ;;
+  stop) stop_self ;;
+  deadline) deadline "$2" ;;
+  idle) cat /run/ppa-idle; systemctl is-active ppa-idle ;;
+  setup) setup ;;
+  _idle_watch) idle_watch ;;
+  *) sed -n '2,16p' "$0"; exit 2 ;;
+esac
