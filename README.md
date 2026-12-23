@@ -11,11 +11,13 @@ Predicts post-synthesis timing and area from RTL, using only open-source tools. 
 | [designs/sources.tsv](designs/sources.tsv) | RTL sources, with design family and data split |
 | [designs/lock/](designs/lock) | Exact commit, checksum and license files found for each source |
 | [scripts/fetch_sources.sh](scripts/fetch_sources.sh) | Downloads every source at its recorded commit |
+| [scripts/get_circuitnet_samples.py](scripts/get_circuitnet_samples.py) | Copies single RTL files out of CircuitNet without the full download |
+| [samples/circuitnet/](samples/circuitnet) | Seven small CircuitNet designs, for demos |
 | [infra/](infra) | AWS machines, toolchain install and automatic shutdown. See its [README](infra/README.md) |
 
 ## Raw data
 
-The raw data is 19 archives, about 2.1 GB. They are not stored in this repository. To download them, on a Linux machine with `git`, `curl`, `jq` and `zstd`, and with `/data` and `/scratch` writable:
+The raw data is 19 archives, about 2.1 GB. Only a few [small samples](samples/circuitnet) are stored in this repository. To download everything, on a Linux machine with `git`, `curl`, `jq` and `zstd`, and with `/data` and `/scratch` writable:
 
 ```sh
 scripts/fetch_sources.sh
