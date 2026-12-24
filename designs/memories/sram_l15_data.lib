@@ -1,0 +1,78 @@
+library(sram_l15_data) {
+    technology (cmos);
+    delay_model : table_lookup;
+    comment : "Estimated 512x128 memory, fitted to FakeRAM45. Not a real memory.";
+    time_unit : "1ns";
+    voltage_unit : "1V";
+    current_unit : "1uA";
+    leakage_power_unit : "1nW";
+    pulling_resistance_unit : "1kohm";
+    capacitive_load_unit (1,ff);
+    nom_process : 1;
+    nom_temperature : 25.000;
+    nom_voltage : 1.1;
+    slew_derate_from_library : 1.000;
+    slew_lower_threshold_pct_fall : 20.000;
+    slew_upper_threshold_pct_fall : 80.000;
+    slew_lower_threshold_pct_rise : 20.000;
+    slew_upper_threshold_pct_rise : 80.000;
+    input_threshold_pct_fall : 50.000;
+    input_threshold_pct_rise : 50.000;
+    output_threshold_pct_fall : 50.000;
+    output_threshold_pct_rise : 50.000;
+    default_max_transition : 0.227;
+    lu_table_template(slew) { variable_1 : total_output_net_capacitance; index_1 ("1000, 1001"); }
+    type (bus1) { base_type : array; data_type : bit; bit_width : 1; bit_from : 0; bit_to : 0; downto : true; }
+    type (bus4) { base_type : array; data_type : bit; bit_width : 4; bit_from : 3; bit_to : 0; downto : true; }
+    type (bus8) { base_type : array; data_type : bit; bit_width : 8; bit_from : 7; bit_to : 0; downto : true; }
+    type (bus9) { base_type : array; data_type : bit; bit_width : 9; bit_from : 8; bit_to : 0; downto : true; }
+    type (bus128) { base_type : array; data_type : bit; bit_width : 128; bit_from : 127; bit_to : 0; downto : true; }
+    cell(sram_l15_data) {
+        area : 44974.973;
+        interface_timing : true;
+        memory() { type : ram; address_width : 9; word_width : 128; }
+        pin(MEMCLK) { direction : input; capacitance : 25.000; clock : true; }
+        pin(RESET_N) { direction : input; capacitance : 5.000;
+            timing() { related_pin : "MEMCLK"; timing_type : setup_rising; rise_constraint(scalar) { values ("0.050"); } fall_constraint(scalar) { values ("0.050"); } }
+            timing() { related_pin : "MEMCLK"; timing_type : hold_rising; rise_constraint(scalar) { values ("0.050"); } fall_constraint(scalar) { values ("0.050"); } }
+        }
+        pin(CE) { direction : input; capacitance : 5.000;
+            timing() { related_pin : "MEMCLK"; timing_type : setup_rising; rise_constraint(scalar) { values ("0.050"); } fall_constraint(scalar) { values ("0.050"); } }
+            timing() { related_pin : "MEMCLK"; timing_type : hold_rising; rise_constraint(scalar) { values ("0.050"); } fall_constraint(scalar) { values ("0.050"); } }
+        }
+        bus(A) { bus_type : bus9; direction : input; capacitance : 5.000;
+            timing() { related_pin : "MEMCLK"; timing_type : setup_rising; rise_constraint(scalar) { values ("0.050"); } fall_constraint(scalar) { values ("0.050"); } }
+            timing() { related_pin : "MEMCLK"; timing_type : hold_rising; rise_constraint(scalar) { values ("0.050"); } fall_constraint(scalar) { values ("0.050"); } }
+        }
+        pin(RDWEN) { direction : input; capacitance : 5.000;
+            timing() { related_pin : "MEMCLK"; timing_type : setup_rising; rise_constraint(scalar) { values ("0.050"); } fall_constraint(scalar) { values ("0.050"); } }
+            timing() { related_pin : "MEMCLK"; timing_type : hold_rising; rise_constraint(scalar) { values ("0.050"); } fall_constraint(scalar) { values ("0.050"); } }
+        }
+        bus(BW) { bus_type : bus128; direction : input; capacitance : 5.000;
+            timing() { related_pin : "MEMCLK"; timing_type : setup_rising; rise_constraint(scalar) { values ("0.050"); } fall_constraint(scalar) { values ("0.050"); } }
+            timing() { related_pin : "MEMCLK"; timing_type : hold_rising; rise_constraint(scalar) { values ("0.050"); } fall_constraint(scalar) { values ("0.050"); } }
+        }
+        bus(DIN) { bus_type : bus128; direction : input; capacitance : 5.000;
+            timing() { related_pin : "MEMCLK"; timing_type : setup_rising; rise_constraint(scalar) { values ("0.050"); } fall_constraint(scalar) { values ("0.050"); } }
+            timing() { related_pin : "MEMCLK"; timing_type : hold_rising; rise_constraint(scalar) { values ("0.050"); } fall_constraint(scalar) { values ("0.050"); } }
+        }
+        bus(DOUT) { bus_type : bus128; direction : output; max_capacitance : 500.000;
+            timing() { related_pin : "MEMCLK"; timing_type : rising_edge; cell_rise(scalar) { values ("0.338"); } cell_fall(scalar) { values ("0.338"); } rise_transition(slew) { index_1 ("5.000, 500.000"); values ("0.009, 0.227"); } fall_transition(slew) { index_1 ("5.000, 500.000"); values ("0.009, 0.227"); } }
+        }
+        bus(BIST_COMMAND) { bus_type : bus4; direction : input; capacitance : 5.000;
+            timing() { related_pin : "MEMCLK"; timing_type : setup_rising; rise_constraint(scalar) { values ("0.050"); } fall_constraint(scalar) { values ("0.050"); } }
+            timing() { related_pin : "MEMCLK"; timing_type : hold_rising; rise_constraint(scalar) { values ("0.050"); } fall_constraint(scalar) { values ("0.050"); } }
+        }
+        bus(BIST_DIN) { bus_type : bus4; direction : input; capacitance : 5.000;
+            timing() { related_pin : "MEMCLK"; timing_type : setup_rising; rise_constraint(scalar) { values ("0.050"); } fall_constraint(scalar) { values ("0.050"); } }
+            timing() { related_pin : "MEMCLK"; timing_type : hold_rising; rise_constraint(scalar) { values ("0.050"); } fall_constraint(scalar) { values ("0.050"); } }
+        }
+        bus(BIST_DOUT) { bus_type : bus4; direction : output; max_capacitance : 500.000;
+            timing() { related_pin : "MEMCLK"; timing_type : rising_edge; cell_rise(scalar) { values ("0.338"); } cell_fall(scalar) { values ("0.338"); } rise_transition(slew) { index_1 ("5.000, 500.000"); values ("0.009, 0.227"); } fall_transition(slew) { index_1 ("5.000, 500.000"); values ("0.009, 0.227"); } }
+        }
+        bus(SRAMID) { bus_type : bus8; direction : input; capacitance : 5.000;
+            timing() { related_pin : "MEMCLK"; timing_type : setup_rising; rise_constraint(scalar) { values ("0.050"); } fall_constraint(scalar) { values ("0.050"); } }
+            timing() { related_pin : "MEMCLK"; timing_type : hold_rising; rise_constraint(scalar) { values ("0.050"); } fall_constraint(scalar) { values ("0.050"); } }
+        }
+    }
+}

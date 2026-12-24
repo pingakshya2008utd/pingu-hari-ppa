@@ -1,0 +1,27 @@
+name: jpeg
+family: jpeg
+split: train
+source: orfs
+url: https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts
+commit: 7c931f87e6721e37d180ea049f6812710115e21e
+top: jpeg_encoder
+frontend: verilog
+files:
+- orfs/flow/designs/src/jpeg/dct.v
+- orfs/flow/designs/src/jpeg/dct_mac.v
+- orfs/flow/designs/src/jpeg/dctu.v
+- orfs/flow/designs/src/jpeg/dctub.v
+- orfs/flow/designs/src/jpeg/div_su.v
+- orfs/flow/designs/src/jpeg/div_uu.v
+- orfs/flow/designs/src/jpeg/fdct.v
+- orfs/flow/designs/src/jpeg/jpeg_encoder.v
+- orfs/flow/designs/src/jpeg/jpeg_qnr.v
+- orfs/flow/designs/src/jpeg/jpeg_rle.v
+- orfs/flow/designs/src/jpeg/jpeg_rle1.v
+- orfs/flow/designs/src/jpeg/jpeg_rzs.v
+- orfs/flow/designs/src/jpeg/zigzag.v
+include:
+- orfs/flow/designs/src/jpeg/include
+defines: []
+params: []
+macro_libs: []

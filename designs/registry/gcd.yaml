@@ -1,0 +1,14 @@
+name: gcd
+family: gcd
+split: unassigned
+source: orfs
+url: https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts
+commit: 7c931f87e6721e37d180ea049f6812710115e21e
+top: gcd
+frontend: verilog
+files:
+- orfs/flow/designs/src/gcd/gcd.v
+include: []
+defines: []
+params: []
+macro_libs: []

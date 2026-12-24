@@ -3,6 +3,7 @@
 # Archives go to /data/raw (saved to S3); checkouts stay in /scratch (rebuilt from the archives).
 # Each archive's exact commit, checksum and split is recorded in /data/raw/lock/NAME.json.
 # A source with a recorded commit in designs/lock is fetched at exactly that commit; a new one is fetched at its latest.
+# usage: scripts/fetch_sources.sh [NAME...]   (default: everything)
 # Rerunning skips finished sources. Repository code is never executed.
 set -uo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd); RAW=/data/raw; SRC=/scratch/src
@@ -48,7 +49,7 @@ circuitnet() {
   jq -n --arg name circuitnet3 --arg family circuitnet --arg split train --arg url https://huggingface.co/datasets/SKLP-EDA-LAB/CircuitNet3.0 --arg commit $rev --arg sha256 $sha --arg license Apache-2.0 --arg use "RTL only; never use its labels" '$ARGS.named' > "$RAW/lock/circuitnet3.json"
   echo "OK circuitnet3 $(du -h "$z" | cut -f1)"
 }
-circuitnet & 
-grep -v '^#' "$ROOT/designs/sources.tsv" | tr '\n' '\0' | xargs -0 -P 6 -I{} bash -c 'fetch "$1"' _ {}
+[ $# -gt 0 ] || circuitnet &
+grep -v '^#' "$ROOT/designs/sources.tsv" | awk -F'\t' -v names="$*" 'BEGIN{n=split(names,a," ");for(i in a)w[a[i]]} !n||($1 in w)' | tr '\n' '\0' | xargs -0 -P 6 -I{} bash -c 'fetch "$1"' _ {}
 wait
 echo "FINISHED $(ls "$RAW"/lock/*.json | wc -l) sources, $(du -sh "$RAW" | cut -f1)"

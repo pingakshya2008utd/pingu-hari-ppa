@@ -1,0 +1,27 @@
+[project]
+name = "ppa"
+version = "0.1.0"
+requires-python = ">=3.11"
+description = "Convert Verilog and SystemVerilog to graphs of single-bit operators"
+readme = "README.md"
+dependencies = ["numpy", "pandas", "pyarrow", "pyyaml", "torch<2.16", "torch_geometric"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+rtl2graph = "ppa.graph.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+ppa = ["analytic/*.json"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

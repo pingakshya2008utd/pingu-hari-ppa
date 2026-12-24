@@ -1,0 +1,24 @@
+name: openpiton_sparc_mul_top
+family: openpiton
+split: train
+source: openpiton
+url: https://github.com/PrincetonUniversity/openpiton
+commit: 1c6bfd2d2ea53ddd7b6f933fa2d439d1a540e207
+top: sparc_mul_top
+frontend: verilog
+files:
+- openpiton/piton/design/include/define.tmp.h
+- openpiton/piton/design/chip/tile/common/rtl/mul64.v
+- openpiton/piton/design/chip/tile/common/rtl/swrvr_clib.v
+- openpiton/piton/design/chip/tile/common/rtl/swrvr_dlib.v
+- openpiton/piton/design/chip/tile/sparc/mul/rtl/sparc_mul_cntl.v
+- openpiton/piton/design/chip/tile/sparc/mul/rtl/sparc_mul_dp.v
+- openpiton/piton/design/chip/tile/sparc/mul/rtl/sparc_mul_top.v
+- openpiton/piton/design/common/uart/rtl/Const.v
+include:
+- openpiton/piton/design/include
+defines:
+- PITON_OST1
+- NO_SCAN
+params: []
+macro_libs: []

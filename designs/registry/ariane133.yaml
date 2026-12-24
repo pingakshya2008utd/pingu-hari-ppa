@@ -1,0 +1,16 @@
+name: ariane133
+family: cva6
+split: train
+source: orfs
+url: https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts
+commit: 7c931f87e6721e37d180ea049f6812710115e21e
+top: ariane
+frontend: verilog
+files:
+- orfs/flow/designs/src/ariane133/ariane.sv2v.v
+- orfs/flow/designs/nangate45/ariane133/macros.v
+include: []
+defines: []
+params: []
+macro_libs:
+- orfs/flow/platforms/nangate45/lib/fakeram45_256x16.lib

@@ -1,0 +1,13 @@
+{
+  "name": "ne16",
+  "family": "pulp-nn",
+  "split": "train",
+  "url": "https://github.com/pulp-platform/ne16",
+  "commit": "6bd727206d49e5febbe4d1037eda91d064d203e1",
+  "sparse": "-",
+  "skipped": "",
+  "failed": "",
+  "sha256": "dc17fe40e540b769ef37493aa7a227938ec3912ee1da5f5bb4606bee5d8b7deb",
+  "license": "LICENSE.hw LICENSE.sw ",
+  "rtl": 21
+}

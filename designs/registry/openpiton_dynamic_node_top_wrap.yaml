@@ -1,0 +1,34 @@
+name: openpiton_dynamic_node_top_wrap
+family: openpiton
+split: train
+source: openpiton
+url: https://github.com/PrincetonUniversity/openpiton
+commit: 1c6bfd2d2ea53ddd7b6f933fa2d439d1a540e207
+top: dynamic_node_top_wrap
+frontend: verilog
+files:
+- openpiton/piton/design/include/define.tmp.h
+- openpiton/piton/design/chip/tile/dynamic_node/common/rtl/network_input_blk_multi_out.v
+- openpiton/piton/design/chip/tile/dynamic_node/common/rtl/space_avail_top.v
+- openpiton/piton/design/chip/tile/dynamic_node/components/rtl/bus_compare_equal.v
+- openpiton/piton/design/chip/tile/dynamic_node/components/rtl/flip_bus.v
+- openpiton/piton/design/chip/tile/dynamic_node/components/rtl/net_dff.v
+- openpiton/piton/design/chip/tile/dynamic_node/components/rtl/one_of_eight.v
+- openpiton/piton/design/chip/tile/dynamic_node/components/rtl/one_of_five.v
+- openpiton/piton/design/chip/tile/dynamic_node/dynamic/rtl/dynamic_input_control.v
+- openpiton/piton/design/chip/tile/dynamic_node/dynamic/rtl/dynamic_input_route_request_calc.v
+- openpiton/piton/design/chip/tile/dynamic_node/dynamic/rtl/dynamic_input_top_16.v
+- openpiton/piton/design/chip/tile/dynamic_node/dynamic/rtl/dynamic_input_top_4.v
+- openpiton/piton/design/chip/tile/dynamic_node/dynamic/rtl/dynamic_output_control.v
+- openpiton/piton/design/chip/tile/dynamic_node/dynamic/rtl/dynamic_output_datapath.v
+- openpiton/piton/design/chip/tile/dynamic_node/dynamic/rtl/dynamic_output_top.v
+- openpiton/piton/design/chip/tile/dynamic_node/rtl/dynamic_node_top.v
+- openpiton/piton/design/chip/tile/dynamic_node/rtl/dynamic_node_top_wrap.v
+- openpiton/piton/design/common/uart/rtl/Const.v
+include:
+- openpiton/piton/design/include
+defines:
+- PITON_OST1
+- NO_SCAN
+params: []
+macro_libs: []

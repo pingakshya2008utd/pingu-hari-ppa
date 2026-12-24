@@ -1,0 +1,31 @@
+name: openpiton_sparc_ffu
+family: openpiton
+split: train
+source: openpiton
+url: https://github.com/PrincetonUniversity/openpiton
+commit: 1c6bfd2d2ea53ddd7b6f933fa2d439d1a540e207
+top: sparc_ffu
+frontend: verilog
+files:
+- openpiton/piton/design/include/define.tmp.h
+- openpiton/piton/design/chip/tile/common/rtl/m1.beh.v
+- openpiton/piton/design/chip/tile/common/rtl/swrvr_clib.v
+- openpiton/piton/design/chip/tile/common/rtl/swrvr_dlib.v
+- openpiton/piton/design/chip/tile/sparc/ffu/rtl/sparc_ffu.v
+- openpiton/piton/design/chip/tile/sparc/ffu/rtl/sparc_ffu_ctl.v
+- openpiton/piton/design/chip/tile/sparc/ffu/rtl/sparc_ffu_ctl_visctl.v
+- openpiton/piton/design/chip/tile/sparc/ffu/rtl/sparc_ffu_dp.v
+- openpiton/piton/design/chip/tile/sparc/ffu/rtl/sparc_ffu_part_add32.v
+- openpiton/piton/design/chip/tile/sparc/ffu/rtl/sparc_ffu_vis.v
+- openpiton/piton/design/chip/tile/sparc/srams/rtl/bw_r_frf.v
+- openpiton/piton/design/chip/tile/sparc/srams/rtl/sram_wrappers/sram_1rw_128x78.tmp.v
+- openpiton/piton/design/common/rtl/bram_1rw_wrapper.v
+- openpiton/piton/design/common/uart/rtl/Const.v
+include:
+- openpiton/piton/design/include
+defines:
+- PITON_OST1
+- NO_SCAN
+params: []
+macro_libs:
+- memories/sram_1rw_128x78.lib

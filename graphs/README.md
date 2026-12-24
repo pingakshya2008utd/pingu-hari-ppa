@@ -14,7 +14,7 @@
 The files need about 75 MB compressed and 1.6 GB unpacked.
 
 ```sh
-pip install torch torch_geometric pandas pyarrow zstandard
+pip install "torch<2.16" torch_geometric pandas pyarrow zstandard
 cd graphs
 python load.py openpiton_l2
 ```
@@ -90,6 +90,8 @@ Things to know when using them:
 - Constants have no nodes or edges.
 
 ## How the graphs were made
+
+The converter is in this repository. To convert your own RTL, see [Convert RTL to graphs](../README.md#convert-rtl-to-graphs).
 
 1. Yosys 0.72 reads the RTL, flattens the hierarchy and simplifies the logic. It stops before mapping to library cells.
 2. Each remaining single-bit operator, register, port and macro pin becomes a node.

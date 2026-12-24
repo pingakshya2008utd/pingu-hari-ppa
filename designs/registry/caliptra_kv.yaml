@@ -1,0 +1,40 @@
+name: caliptra_kv
+family: caliptra
+split: train
+source: caliptra
+url: https://github.com/chipsalliance/caliptra-rtl
+commit: 078c5f06133cc31f4c5b192b1dc215796ee4781b
+top: kv
+frontend: slang
+files:
+- caliptra/src/integration/rtl/config_defines.svh
+- caliptra/src/libs/rtl/ahb_defines_pkg.sv
+- caliptra/src/libs/rtl/ahb_slv_sif.sv
+- caliptra/src/libs/rtl/caliptra_icg.sv
+- caliptra/src/caliptra_prim/rtl/caliptra_prim_mubi_pkg.sv
+- caliptra/src/caliptra_prim/rtl/caliptra_prim_pkg.sv
+- caliptra/src/caliptra_prim_generic/rtl/caliptra_prim_generic_flop.sv
+- caliptra/src/caliptra_prim/rtl/caliptra_prim_sparse_fsm_flop.sv
+- caliptra/src/caliptra_prim/rtl/caliptra_prim_flop.sv
+- caliptra/src/keyvault/rtl/kv_defines_pkg.sv
+- caliptra/src/keyvault/rtl/kv_reg_pkg.sv
+- caliptra/src/keyvault/rtl/kv_reg.sv
+- caliptra/src/keyvault/rtl/kv.sv
+include:
+- caliptra/src/integration/rtl
+- caliptra/src/libs/rtl
+- caliptra/src/caliptra_prim/rtl
+- caliptra/src/lc_ctrl/rtl
+- caliptra/src/entropy_src/rtl
+- caliptra/src/csrng/rtl
+- caliptra/src/edn/rtl
+- caliptra/src/caliptra_prim_generic/rtl
+- caliptra/src/keyvault/rtl
+- caliptra/submodules/adams-bridge/src/abr_prim/rtl
+defines: []
+params: []
+macro_libs: []
+opentitan_helpers:
+- caliptra_prim_generic_flop.sv
+- caliptra_prim_sparse_fsm_flop.sv
+- caliptra_prim_flop.sv

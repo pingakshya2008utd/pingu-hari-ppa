@@ -1,0 +1,18 @@
+name: bp_be_top
+family: blackparrot
+split: train
+source: orfs
+url: https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts
+commit: 7c931f87e6721e37d180ea049f6812710115e21e
+top: bp_be_top
+frontend: verilog
+files:
+- orfs/flow/designs/src/bp_be_top/pickled.v
+- orfs/flow/designs/nangate45/bp_be_top/macros.v
+include: []
+defines: []
+params: []
+macro_libs:
+- orfs/flow/platforms/nangate45/lib/fakeram45_512x64.lib
+- orfs/flow/platforms/nangate45/lib/fakeram45_64x15.lib
+- orfs/flow/platforms/nangate45/lib/fakeram45_64x96.lib

@@ -1,0 +1,26 @@
+name: caliptra_dv
+family: caliptra
+split: train
+source: caliptra
+url: https://github.com/chipsalliance/caliptra-rtl
+commit: 078c5f06133cc31f4c5b192b1dc215796ee4781b
+top: dv
+frontend: slang
+files:
+- caliptra/src/integration/rtl/config_defines.svh
+- caliptra/src/libs/rtl/ahb_defines_pkg.sv
+- caliptra/src/libs/rtl/ahb_slv_sif.sv
+- caliptra/src/libs/rtl/caliptra_icg.sv
+- caliptra/src/datavault/rtl/dv_defines_pkg.sv
+- caliptra/src/datavault/rtl/dv_reg_pkg.sv
+- caliptra/src/datavault/rtl/dv_reg.sv
+- caliptra/src/datavault/rtl/dv.sv
+include:
+- caliptra/src/integration/rtl
+- caliptra/src/libs/rtl
+- caliptra/src/caliptra_prim/rtl
+- caliptra/src/datavault/rtl
+- caliptra/submodules/adams-bridge/src/abr_prim/rtl
+defines: []
+params: []
+macro_libs: []

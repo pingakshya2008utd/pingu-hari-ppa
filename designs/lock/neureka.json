@@ -1,0 +1,13 @@
+{
+  "name": "neureka",
+  "family": "pulp-nn",
+  "split": "train",
+  "url": "https://github.com/pulp-platform/neureka",
+  "commit": "b2a04aaee3fde1936f75e7395cbb2836ef2b18d9",
+  "sparse": "-",
+  "skipped": "",
+  "failed": "",
+  "sha256": "7c70c66e83e686c7fd5e9f01a4c2e98eb33c2948fbedbf3c4d2b3e4b2c3d2391",
+  "license": "LICENSE.hw LICENSE.sw ",
+  "rtl": 25
+}

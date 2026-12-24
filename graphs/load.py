@@ -4,7 +4,7 @@
     graph, names = load("openpiton_l2")      # a chip block
     graph, names = load("circuitnet/NAME")   # after unpacking circuitnet.tar.zst
 
-Needs: pip install torch torch_geometric pandas pyarrow zstandard
+Needs: pip install "torch<2.16" torch_geometric pandas pyarrow zstandard
 """
 import io
 import pathlib

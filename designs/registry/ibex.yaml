@@ -1,0 +1,35 @@
+name: ibex
+family: opentitan
+split: test
+source: orfs
+url: https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts
+commit: 7c931f87e6721e37d180ea049f6812710115e21e
+top: ibex_core
+frontend: slang
+files:
+- orfs/flow/designs/src/ibex_sv/ibex_alu.sv
+- orfs/flow/designs/src/ibex_sv/ibex_compressed_decoder.sv
+- orfs/flow/designs/src/ibex_sv/ibex_controller.sv
+- orfs/flow/designs/src/ibex_sv/ibex_core.sv
+- orfs/flow/designs/src/ibex_sv/ibex_counter.sv
+- orfs/flow/designs/src/ibex_sv/ibex_cs_registers.sv
+- orfs/flow/designs/src/ibex_sv/ibex_csr.sv
+- orfs/flow/designs/src/ibex_sv/ibex_decoder.sv
+- orfs/flow/designs/src/ibex_sv/ibex_ex_block.sv
+- orfs/flow/designs/src/ibex_sv/ibex_fetch_fifo.sv
+- orfs/flow/designs/src/ibex_sv/ibex_id_stage.sv
+- orfs/flow/designs/src/ibex_sv/ibex_if_stage.sv
+- orfs/flow/designs/src/ibex_sv/ibex_load_store_unit.sv
+- orfs/flow/designs/src/ibex_sv/ibex_multdiv_fast.sv
+- orfs/flow/designs/src/ibex_sv/ibex_multdiv_slow.sv
+- orfs/flow/designs/src/ibex_sv/ibex_pkg.sv
+- orfs/flow/designs/src/ibex_sv/ibex_pmp.sv
+- orfs/flow/designs/src/ibex_sv/ibex_prefetch_buffer.sv
+- orfs/flow/designs/src/ibex_sv/ibex_register_file_ff.sv
+- orfs/flow/designs/src/ibex_sv/ibex_wb_stage.sv
+- orfs/flow/designs/src/ibex_sv/syn/rtl/prim_clock_gating.v
+include:
+- orfs/flow/designs/src/ibex_sv/vendor/lowrisc_ip/prim/rtl
+defines: []
+params: []
+macro_libs: []

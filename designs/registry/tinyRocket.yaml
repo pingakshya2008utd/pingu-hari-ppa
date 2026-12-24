@@ -1,0 +1,21 @@
+name: tinyRocket
+family: rocket-boom
+split: train
+source: orfs
+url: https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts
+commit: 7c931f87e6721e37d180ea049f6812710115e21e
+top: RocketTile
+frontend: verilog
+files:
+- orfs/flow/designs/src/tinyRocket/AsyncResetReg.v
+- orfs/flow/designs/src/tinyRocket/ClockDivider2.v
+- orfs/flow/designs/src/tinyRocket/ClockDivider3.v
+- orfs/flow/designs/src/tinyRocket/plusarg_reader.v
+- orfs/flow/designs/src/tinyRocket/freechips.rocketchip.system.TinyConfig.v
+- orfs/flow/designs/nangate45/tinyRocket/freechips.rocketchip.system.TinyConfig.v
+include: []
+defines: []
+params: []
+macro_libs:
+- orfs/flow/platforms/nangate45/lib/fakeram45_1024x32.lib
+- orfs/flow/platforms/nangate45/lib/fakeram45_64x32.lib

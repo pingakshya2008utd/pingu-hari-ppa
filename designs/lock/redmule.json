@@ -1,0 +1,13 @@
+{
+  "name": "redmule",
+  "family": "redmule",
+  "split": "train",
+  "url": "https://github.com/pulp-platform/redmule",
+  "commit": "bda4b9fa3a0ef9ec84dee7cc4c3078dcd40460ef",
+  "sparse": "-",
+  "skipped": "",
+  "failed": "",
+  "sha256": "5535e4f34580ce57dec700d21f9db73cc59a76d628993d68029dba48a7774c28",
+  "license": "LICENSE_HW ",
+  "rtl": 33
+}

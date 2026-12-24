@@ -1,0 +1,33 @@
+name: caliptra_ntt_top
+family: caliptra
+split: train
+source: caliptra
+url: https://github.com/chipsalliance/caliptra-rtl
+commit: 078c5f06133cc31f4c5b192b1dc215796ee4781b
+top: ntt_top
+frontend: slang
+files:
+- caliptra/submodules/adams-bridge/src/abr_top/rtl/abr_params_pkg.sv
+- caliptra/submodules/adams-bridge/src/ntt_top/rtl/ntt_defines_pkg.sv
+- caliptra/submodules/adams-bridge/src/abr_libs/rtl/abr_icg.sv
+- caliptra/submodules/adams-bridge/src/abr_libs/rtl/abr_adder.sv
+- caliptra/submodules/adams-bridge/src/abr_libs/rtl/abr_ntt_add_sub_mod.sv
+- caliptra/submodules/adams-bridge/src/barrett_reduction/rtl/barrett_reduction.sv
+- caliptra/submodules/adams-bridge/src/ntt_top/rtl/ntt_butterfly.sv
+- caliptra/submodules/adams-bridge/src/ntt_top/rtl/ntt_mult_dsp.sv
+- caliptra/submodules/adams-bridge/src/ntt_top/rtl/ntt_div2.sv
+- caliptra/submodules/adams-bridge/src/ntt_top/rtl/ntt_shuffle_buffer.sv
+- caliptra/submodules/adams-bridge/src/ntt_top/rtl/ntt_twiddle_lookup.sv
+- caliptra/submodules/adams-bridge/src/ntt_top/rtl/ntt_ctrl.sv
+- caliptra/submodules/adams-bridge/src/ntt_top/rtl/ntt_top.sv
+- caliptra/submodules/adams-bridge/src/ntt_top/rtl/ntt_hybrid_butterfly_2x2.sv
+- caliptra/submodules/adams-bridge/src/ntt_top/rtl/ntt_karatsuba_pairwm.sv
+include:
+- caliptra/submodules/adams-bridge/src/abr_top/rtl
+- caliptra/submodules/adams-bridge/src/ntt_top/rtl
+- caliptra/submodules/adams-bridge/src/abr_libs/rtl
+- caliptra/submodules/adams-bridge/src/barrett_reduction/rtl
+- caliptra/submodules/adams-bridge/src/abr_prim/rtl
+defines: []
+params: []
+macro_libs: []

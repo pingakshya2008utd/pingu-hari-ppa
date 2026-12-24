@@ -17,3 +17,11 @@ opentitan	opentitan	test	https://github.com/lowRISC/opentitan	-	-
 nvdla-hw	nvdla	test	https://github.com/nvdla/hw	nv_small	-
 tilos-nvdla	nvdla	test	https://github.com/TILOS-AI-Institute/MacroPlacement	-	Testcases/nvdla
 openc910	openc910	test	https://github.com/T-head-Semi/openc910	-	-
+openpiton	openpiton	train	https://github.com/PrincetonUniversity/openpiton	-	piton/design piton/tools
+ne16	pulp-nn	train	https://github.com/pulp-platform/ne16	-	-
+neureka	pulp-nn	train	https://github.com/pulp-platform/neureka	-	-
+redmule	redmule	train	https://github.com/pulp-platform/redmule	-	-
+caliptra	caliptra	train	https://github.com/chipsalliance/caliptra-rtl	-	-
+miaow	miaow	test	https://github.com/VerticalResearchGroup/miaow	-	-
+nyuzi	nyuzi	test	https://github.com/jbush001/NyuziProcessor	-	-
+wally	wally	test	https://github.com/openhwgroup/cvw	-	-

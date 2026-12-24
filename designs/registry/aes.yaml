@@ -1,0 +1,20 @@
+name: aes
+family: opencores-aes
+split: unassigned
+source: orfs
+url: https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts
+commit: 7c931f87e6721e37d180ea049f6812710115e21e
+top: aes_cipher_top
+frontend: verilog
+files:
+- orfs/flow/designs/src/aes/aes_cipher_top.v
+- orfs/flow/designs/src/aes/aes_inv_cipher_top.v
+- orfs/flow/designs/src/aes/aes_inv_sbox.v
+- orfs/flow/designs/src/aes/aes_key_expand_128.v
+- orfs/flow/designs/src/aes/aes_rcon.v
+- orfs/flow/designs/src/aes/aes_sbox.v
+- orfs/flow/designs/src/aes/timescale.v
+include: []
+defines: []
+params: []
+macro_libs: []

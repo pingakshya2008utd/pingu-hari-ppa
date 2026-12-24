@@ -1,0 +1,14 @@
+name: picorv32
+family: picorv32
+split: unassigned
+source: orfs
+url: https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts
+commit: 7c931f87e6721e37d180ea049f6812710115e21e
+top: picorv32
+frontend: slang
+files:
+- orfs/flow/designs/src/picorv32/picorv32.sv
+include: []
+defines: []
+params: []
+macro_libs: []

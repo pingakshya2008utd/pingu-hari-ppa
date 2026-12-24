@@ -1,0 +1,15 @@
+name: swerv
+family: veer
+split: train
+source: orfs
+url: https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts
+commit: 7c931f87e6721e37d180ea049f6812710115e21e
+top: swerv
+frontend: verilog
+files:
+- orfs/flow/designs/src/swerv/swerv_wrapper.sv2v.v
+- orfs/flow/platforms/nangate45/cells_clkgate.v
+include: []
+defines: []
+params: []
+macro_libs: []
