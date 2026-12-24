@@ -2,7 +2,7 @@
 
 Predicts post-synthesis timing and area from RTL, using only open-source tools. Yosys turns the RTL into a graph of single-bit operators, and graph neural networks predict the arrival time at each register and the logic area. Slack, WNS, TNS and maximum frequency are calculated from the arrival times.
 
-**Status:** early. The AWS setup, toolchain and raw RTL collection work. Labels, graph building and models are not written yet.
+**Status:** early. The AWS setup, toolchain and raw RTL collection work. The first [graphs](graphs/README.md) are published. Labels and models are not written yet.
 
 ## Layout
 
@@ -13,6 +13,7 @@ Predicts post-synthesis timing and area from RTL, using only open-source tools. 
 | [scripts/fetch_sources.sh](scripts/fetch_sources.sh) | Downloads every source at its recorded commit |
 | [scripts/get_circuitnet_samples.py](scripts/get_circuitnet_samples.py) | Copies single RTL files out of CircuitNet without the full download |
 | [samples/circuitnet/](samples/circuitnet) | Seven small CircuitNet designs, for demos |
+| [graphs/](graphs) | 5,129 designs as graphs, ready to load. See its [README](graphs/README.md) |
 | [infra/](infra) | AWS machines, toolchain install and automatic shutdown. See its [README](infra/README.md) |
 
 ## Raw data
@@ -43,5 +44,7 @@ Known gaps:
 ## Licenses
 
 Each source keeps its own license. Check it before redistributing any RTL. The archives for these two do not include the top-level license, so read it upstream: [TILOS MacroPlacement](https://github.com/TILOS-AI-Institute/MacroPlacement) (BSD-3-Clause) and [OpenROAD-flow-scripts](https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts) (`LICENSE_BUILD_RUN_SCRIPTS`; individual designs have their own).
+
+Each graph in [graphs/](graphs) follows the license of the design it came from. Some are GPL-2.0.
 
 No license has been chosen yet for the code in this repository.
